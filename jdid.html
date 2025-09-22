@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>⚽ World Cup USA 2026</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #1d793b, #1c6dd0);
+      overflow: hidden;
+    }
+
+    /* خلفية متحركة */
+    .bg {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 20% 30%, rgba(255,255,255,0.2), transparent 60%),
+                  radial-gradient(circle at 80% 70%, rgba(255,255,255,0.15), transparent 60%);
+      animation: moveBg 12s infinite alternate;
+      z-index: 0;
+    }
+    @keyframes moveBg {
+      from { transform: scale(1) translate(0,0); }
+      to   { transform: scale(1.2) translate(-5%, -5%); }
+    }
+
+    /* ⚽ كرة تتحرك */
+    .ball {
+      position: fixed;
+      width: 70px; height: 70px;
+      background: url("https://upload.wikimedia.org/wikipedia/commons/d/d3/Soccerball.svg") no-repeat center/cover;
+      border-radius: 50%;
+      z-index: 1;
+      animation: bounceBall 8s linear infinite;
+    }
+    @keyframes bounceBall {
+      0%   { top: 10%; left: 5%; transform: rotate(0deg); }
+      25%  { top: 70%; left: 20%; transform: rotate(180deg); }
+      50%  { top: 40%; left: 70%; transform: rotate(360deg); }
+      75%  { top: 80%; left: 50%; transform: rotate(540deg); }
+      100% { top: 10%; left: 5%; transform: rotate(720deg); }
+    }
+
+    /* كارت الفورم */
+    .card {
+      position: relative;
+      z-index: 2;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(15px);
+      border-radius: 20px;
+      padding: 40px 30px;
+      width: 90%;
+      max-width: 420px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+      text-align: center;
+      animation: fadeIn 1.2s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+    p {
+      color: #f0f0f0;
+      margin-bottom: 24px;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      font-size: 15px;
+      outline: none;
+      transition: box-shadow 0.3s;
+    }
+    input:focus {
+      box-shadow: 0 0 8px rgba(255,255,255,0.6);
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(135deg, #093364, #1c6dd0);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.3s;
+    }
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(28,109,208,0.6);
+    }
+    button:active {
+      transform: scale(0.95);
+    }
+
+    .footer {
+      margin-top: 18px;
+      font-size: 13px;
+      color: #e0e0e0;
+      line-height: 1.4;
+    }
+
+    /* 🎆 Fireworks */
+    .firework {
+      position: fixed;
+      width: 6px; height: 6px;
+      background: white;
+      border-radius: 50%;
+      animation: explode 1s ease-out forwards;
+      z-index: 3;
+    }
+    @keyframes explode {
+      from { transform: scale(1); opacity: 1; }
+      to { transform: scale(20); opacity: 0; }
+    }
+
+    /* 🥅 GOAL text */
+    .goal-text {
+      position: fixed;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%) scale(0.5);
+      font-size: 60px;
+      font-weight: 900;
+      color: gold;
+      text-shadow: 0 0 20px red, 0 0 40px orange;
+      opacity: 0;
+      z-index: 5;
+      animation: goalAnim 2s ease forwards;
+    }
+    @keyframes goalAnim {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+      30% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
+      70% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+    }
+
+    @media (max-width: 500px) {
+      h1 { font-size: 22px; }
+      p { font-size: 14px; }
+      .ball { width: 50px; height: 50px; }
+      .goal-text { font-size: 40px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="ball"></div>
+
+  <!-- صوت الجمهور -->
+  <audio id="crowdSound" src="https://www.fesliyanstudios.com/play-mp3/387" preload="auto"></audio>
+
+  <div class="card">
+    <h1>🏆 World Cup USA 2026</h1>
+    <p>Enter your name for a chance to win <strong>exclusive tickets</strong> to the USA 2026!</p>
+    
+    <form id="signupForm">
+      <input type="text" id="username" placeholder="👤 Enter your name" required />
+      <button type="submit">⚽ Sign Up</button>
+    </form>
+    
+    <div class="footer">
+      Don’t miss this once-in-a-lifetime chance to be part of the world’s greatest football event!
+    </div>
+  </div>
+
+  <script>
+    const crowdSound = document.getElementById("crowdSound");
+
+    document.getElementById("signupForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const username = document.getElementById("username").value.trim();
+      if (username) {
+        // 🎶 Play sound
+        crowdSound.currentTime = 0;
+        crowdSound.play();
+
+        // 🎆 Fireworks
+        for (let i = 0; i < 12; i++) {
+          const fw = document.createElement("div");
+          fw.className = "firework";
+          fw.style.top = Math.random() * window.innerHeight + "px";
+          fw.style.left = Math.random() * window.innerWidth + "px";
+          fw.style.background = `hsl(${Math.random()*360}, 100%, 60%)`;
+          document.body.appendChild(fw);
+          setTimeout(() => fw.remove(), 1000);
+        }
+
+        // 🥅 GOAL text
+        const goal = document.createElement("div");
+        goal.className = "goal-text";
+        goal.innerText = "GOOOAL!!";
+        document.body.appendChild(goal);
+        setTimeout(() => goal.remove(), 2000);
+
+        // Redirect بعد 3 ثواني
+        setTimeout(() => {
+          window.location.href = "https://smrturl.co/261d83e";
+        }, 3000);
+      } else {
+        alert("⚠️ Please enter your name before signing up!");
+      }
+    });
+  </script>
+</body>
+</html>
